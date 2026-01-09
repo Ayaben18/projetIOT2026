@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">   
+    <title>Surveillance IoT – DHT11</title>
+
+    <!-- CSS global -->
+    <link rel="stylesheet" href="{% static 'css/index.css' %}?v=3">
+    <link rel="stylesheet" href="{% static 'css/table.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'css/chart.css' %}?v=99">
+</head>
+
+<body>
+    {% include 'navBar.html' %}
+    <main class="page-container">
+        {% block content %}{% endblock content %}
+    </main>
+</body>
+</html>

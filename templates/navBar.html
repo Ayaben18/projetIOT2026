@@ -1,0 +1,40 @@
+{% load static %}
+
+<div class="navbar">
+    <nav class="nav-container">
+        <div class="logo">
+            <span class="logo-main">
+                📡 SmartMonitor <span style="color: #6366f1;">IoT</span>
+            </span>
+            <span class="logo-sub">Capteur DHT11 • Température & Humidité</span>
+        </div>
+
+        <ul class="nav-links">
+            <li>
+                <a href="{% url 'home' %}">
+                    📊 Dashboard
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'table' %}">
+                    📝 Historique
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'myChartTemp' %}">
+                    🌡️ Analyse Temp.
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'myChartHum' %}">
+                    💧 Analyse Hum.
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'json' %}">
+                    🔗 API Data
+                </a>
+            </li>
+        </ul>
+    </nav>
+</div>

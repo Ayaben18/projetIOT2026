@@ -1,0 +1,49 @@
+/* ===== TABLEAU MODERNE ===== */
+
+/* Conteneur principal */
+.table-wrapper-lux, #table-container {
+    border-radius: 16px;
+    overflow: hidden; /* Important pour les coins arrondis */
+    border: 1px solid #e2e8f0;
+}
+
+.table-lux, .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+/* En-tête du tableau */
+.table-lux thead, .data-table thead {
+    background: #f8fafc; /* Gris très clair au lieu de bleu */
+}
+
+.table-lux th, .data-table th {
+    padding: 16px;
+    text-align: left;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b; /* Texte gris pro */
+    font-weight: 600;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+/* Corps du tableau */
+.table-lux td, .data-table td {
+    padding: 16px;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 15px;
+}
+
+/* Effet au survol de la ligne */
+.table-lux tbody tr:hover, .data-table tbody tr:hover {
+    background-color: #f8fafc;
+    transition: background-color 0.2s;
+}
+
+/* Suppression des bordures bleues épaisses */
+.data-table {
+    border-spacing: 0;
+}

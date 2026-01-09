@@ -1,0 +1,152 @@
+/* ===== THEME GENERAL (Police & Couleurs) ===== */
+:root {
+    --primary: #6366f1;       /* Indigo */
+    --primary-dark: #4338ca;
+    --accent: #8b5cf6;        /* Violet */
+    --bg-color: #f1f5f9;      /* Gris très clair */
+    --text-dark: #1e293b;
+    --text-light: #64748b;
+    --white: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-color);
+    color: var(--text-dark);
+}
+
+/* ===== LE SECRET POUR LA LARGEUR ===== */
+/* C'est ici qu'on dit à la page de prendre toute la place */
+.page-container {
+    max-width: 1600px; /* On autorise une grande largeur (avant c'était 1000px) */
+    width: 95%;        /* Prend 95% de l'écran */
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+/* ===== 1. NAVBAR COMPACTE (Ton code) ===== */
+.navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: 60px; /* Force une hauteur petite */
+    display: flex;
+    align-items: center;
+}
+
+.nav-container {
+    width: 100%;
+    max-width: 1600px; /* Doit correspondre au page-container */
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo plus petit */
+.logo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.logo-main {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e293b;
+    font-family: 'Poppins', sans-serif;
+}
+
+.logo-sub {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+/* Menu Horizontal */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    color: #475569;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav-links a:hover {
+    background-color: #eff6ff;
+    color: #6366f1;
+}
+
+/* ===== 2. BANNIÈRE VIOLETTE FINE (Ton code) ===== */
+.page-wrapper {
+    margin-top: 20px;
+}
+
+.hero-simple {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    border-radius: 12px;
+    padding: 20px;       /* Marge interne réduite */
+    margin-bottom: 20px;
+    color: white;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    text-align: center;
+}
+
+.hero-simple h1 {
+    font-size: 22px;
+    margin: 0 0 5px 0;
+    font-weight: 600;
+}
+
+.hero-subtitle {
+    font-size: 13px;
+    color: #e0e7ff;
+    margin: 0 0 15px 0;
+}
+
+/* Boutons génériques */
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: white;
+    color: var(--primary);
+}
+
+.btn-secondary {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    backdrop-filter: blur(5px);
+}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load static %}
+{% load humanize %} {% block content %}
+<div class="page-wrapper">
+
+    <section class="hero-simple">
+        <section class="hero-actions" style="margin-bottom: 30px; display: flex; gap: 15px;">
+    <a href="{% url 'export_mesures_csv' %}" class="btn btn-primary">
+        📥 Export Mesures (CSV)
+    </a>
+
+    <a href="{% url 'export_incidents_csv' %}" class="btn btn-danger">
+        🚨 Export Incidents (CSV)
+    </a>
+
+    <a href="{% url 'incidents' %}" class="btn btn-secondary">
+        📋 Voir les incidents
+    </a>
+</section>
+
+        <h1>Surveillance IoT – DHT11</h1>
+        <p class="hero-subtitle">
+            Suivi simple de la température et de l’humidité en temps réel.
+        </p>
+
+        <div class="hero-actions">
+            <a href="{% url 'value' %}" class="btn btn-primary">Voir la dernière mesure</a>
+            <a href="{% url 'table' %}" class="btn btn-secondary">Voir toutes les mesures</a>
+        </div>
+    </section>
+
+    <section class="card-lux">
+        <div class="card-header-lux">
+            <h2>Historique des relevés</h2>
+            <p>Historique des relevés de la semaine écoulée capturés par le module IoT.</p>
+        </div>
+
+        <div class="table-wrapper-lux">
+            <table class="table-lux">
+                <thead>
+                    <tr>
+                        <th>Date / Heure</th>
+                        <th>Température (°C)</th>
+                        <th>Humidité (%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for m in mesures %}
+                    <tr>
+                        <td style="text-transform: capitalize;">
+                            {{ m.dt|naturalday:"l d F Y" }} - {{ m.dt|date:"H:i" }}
+                        </td>
+
+                        <td>
+                            {% if m.temp > 25 %}
+                                <span style="color: #dc2626; font-weight: bold;">
+                                    {{ m.temp }} °C 🔥
+                                </span>
+                            {% else %}
+                                <span style="color: #059669; font-weight: bold;">
+                                    {{ m.temp }} °C 🍃
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ m.hum }} %</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" class="empty-cell">Aucune donnée disponible</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+{% endblock %}

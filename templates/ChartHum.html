@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="card">
+    <div class="card-header">
+        <h1>Graphique de l’humidité</h1>
+        <p>Courbe basée sur les données renvoyées par l’API JSON.</p>
+    </div>
+
+    <div class="chart-layout">
+        <div class="chart-filters">
+            <button class="btn secondary small" data-range="today">Aujourd’hui</button>
+            <button class="btn secondary small" data-range="week">Cette semaine</button>
+            <button class="btn secondary small" data-range="month">Ce mois</button>
+        </div>
+        <div class="chart-container">
+            <canvas id="humChart"></canvas>
+        </div>
+    </div>
+</section>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+let humRawData = [];
+let humChart = null;
+
+async function loadHumidityData() {
+    // ✅ On appelle l'endpoint JSON existant
+    const resp = await fetch("{% url 'json' %}");
+    const payload = await resp.json();
+
+    // Notre vue json_view renvoie { "measurements": [...] }
+    humRawData = payload.measurements || [];
+    console.log("API data (hum):", humRawData);
+
+    if (!Array.isArray(humRawData) || humRawData.length === 0) {
+        return;
+    }
+
+    // Affichage par défaut : toutes les mesures
+    buildHumChart(humRawData);
+}
+
+function buildHumChart(data) {
+    // ⚠️ Ton modèle Dht11 a : temp, hum, dt
+    const labels = data.map(m => new Date(m.dt).toLocaleString());
+    const hums   = data.map(m => m.hum);
+
+    const ctx = document.getElementById('humChart').getContext('2d');
+
+    if (humChart) {
+        humChart.destroy();
+    }
+
+    humChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Humidité (%)',
+                data: hums,
+                tension: 0.3,
+                fill: false,
+                borderWidth: 2,
+                pointRadius: 3
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                x: {
+                    ticks: {
+                        maxRotation: 45,
+                        minRotation: 45
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Humidité (%)'
+                    }
+                }
+            }
+        }
+    });
+}
+
+function filterHumByRange(range) {
+    const now = new Date();
+    let minDate;
+
+    if (range === 'today') {
+        minDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    } else if (range === 'week') {
+        minDate = new Date();
+        minDate.setDate(now.getDate() - 7);
+    } else if (range === 'month') {
+        minDate = new Date();
+        minDate.setMonth(now.getMonth() - 1);
+    } else {
+        minDate = new Date(0); // tout
+    }
+
+    const filtered = humRawData.filter(m => new Date(m.dt) >= minDate);
+    buildHumChart(filtered);
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    // boutons de filtre pour l’humidité
+    document.querySelectorAll("[data-range]").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const range = btn.getAttribute("data-range");
+            filterHumByRange(range);
+        });
+    });
+
+    loadHumidityData();
+});
+</script>
+{% endblock %}

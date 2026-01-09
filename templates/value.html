@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="card">
+    <div class="card-header">
+        <h2>Dernière mesure</h2>
+    </div>
+
+    {% if last %}
+        <div class="value-row">
+            <div>
+                <span class="label">Température</span>
+                <span class="value">{{ last.temp }} °C</span>
+            </div>
+            <div>
+                <span class="label">Humidité</span>
+                <span class="value">{{ last.hum }} %</span>
+            </div>
+        </div>
+        <p class="timestamp">Mesure du {{ last.dt }}</p>
+    {% else %}
+        <p>Aucune mesure disponible pour le moment.</p>
+    {% endif %}
+</section>
+{% endblock %}

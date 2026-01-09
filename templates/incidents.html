@@ -1,0 +1,92 @@
+<h2 style="color:#0d6efd;">🚨 Historique des incidents</h2>
+
+<style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: Arial, sans-serif;
+        background-color: #f0f8ff;
+        color: #000;
+    }
+
+    th, td {
+        padding: 12px 15px;
+        text-align: left;
+        border: 1px solid #cce0ff;
+    }
+
+    th {
+        background-color: #cce0ff;
+        color: #0d3c91;
+    }
+
+    tr:nth-child(even) {
+        background-color: #e6f0ff;
+    }
+
+    tr:hover {
+        background-color: #b3d1ff;
+        cursor: pointer;
+    }
+
+    td {
+        vertical-align: middle;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+    }
+
+    /* Style pour le badge de statut */
+    .statut-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .statut-cercle {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+    .statut-ouvert {
+        background-color: #dc3545; /* rouge */
+    }
+
+    .statut-ferme {
+        background-color: #28a745; /* vert */
+    }
+</style>
+
+<table>
+    <tr>
+        <th>Date</th>
+        <th>Capteur</th>
+        <th>Température</th>
+        <th>Humidité</th>
+        <th>Description</th>
+        <th>Statut</th>
+    </tr>
+
+    {% for i in incidents %}
+    <tr>
+        <td>{{ i.depart }}</td>
+        <td>{{ i.sensor.name }}</td>
+        <td>{{ i.temperature }} °C</td>
+        <td>{{ i.humidite }} %</td>
+        <td>{{ i.description }}</td>
+        <td>
+            <span class="statut-badge">
+                <span class="statut-cercle {% if i.statut == 'ouvert' or i.get_statut_display == 'Ouvert' %}statut-ouvert{% else %}statut-ferme{% endif %}"></span>
+                {{ i.get_statut_display }}
+            </span>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6">Aucun incident détecté</td>
+    </tr>
+    {% endfor %}
+</table>

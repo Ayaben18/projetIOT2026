@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="card">
+    <div class="card-header">
+        <h2>Tableau des mesures</h2>
+        <p>Les données sont récupérées via l’endpoint JSON.</p>
+    </div>
+
+    <div id="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th onclick="toggleDateSort()">Date / Heure ⬍</th>
+                    <th>Température (°C)</th>
+                    <th>Humidité (%)</th>
+                </tr>
+            </thead>
+            <tbody id="measurements-body">
+                <tr>
+                    <td colspan="3">Chargement des données...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<script>
+    let measurements = [];
+    let sortDesc = true;
+
+    fetch("{% url 'json' %}")
+        .then(response => response.json())
+        .then(data => {
+            measurements = data.measurements || [];
+            measurements.sort((a, b) => new Date(b.dt) - new Date(a.dt));
+            renderTable(measurements);
+        })
+        .catch(error => {
+            console.error("Erreur lors du fetch JSON :", error);
+            const tbody = document.getElementById("measurements-body");
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="3" class="loading-cell">
+                        Erreur lors de la récupération des données.
+                    </td>
+                </tr>`;
+        });
+
+    function renderTable(list) {
+        const tbody = document.getElementById("measurements-body");
+        tbody.innerHTML = "";
+
+        if (list.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="3" class="loading-cell">
+                        Aucune mesure pour le moment.
+                    </td>
+                </tr>`;
+            return;
+        }
+
+        list.forEach(item => {
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${formatDate(item.dt)}</td>
+                <td>${item.temp}</td>
+                <td>${item.hum}</td>
+            `;
+
+            tbody.appendChild(row);
+        });
+    }
+
+    function toggleDateSort() {
+        sortDesc = !sortDesc;
+
+        measurements.sort((a, b) =>
+            sortDesc
+                ? new Date(b.dt) - new Date(a.dt)
+                : new Date(a.dt) - new Date(b.dt)
+        );
+
+        renderTable(measurements);
+    }
+
+    function formatDate(dtString) {
+        const date = new Date(dtString);
+        const today = new Date();
+
+        const isToday =
+            date.getDate() === today.getDate() &&
+            date.getMonth() === today.getMonth() &&
+            date.getFullYear() === today.getFullYear();
+
+        const hours = date.toLocaleTimeString("fr-FR", {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+
+        if (isToday) {
+            return "Aujourd’hui - " + hours;
+        }
+
+        return date.toLocaleString("fr-FR", {
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+    }
+</script>
+
+
+{% endblock %}

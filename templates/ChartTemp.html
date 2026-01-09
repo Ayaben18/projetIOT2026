@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<section class="card">
+    <div class="card-header">
+        <h1>Graphique de la température</h1> <p>Courbe basée sur les données renvoyées par l’API JSON.</p>
+    </div>
+
+    <div class="chart-layout">
+        <div class="chart-filters">
+            <button class="btn secondary small" data-range="today">Aujourd’hui</button>
+            <button class="btn secondary small" data-range="week">Cette semaine</button>
+            <button class="btn secondary small" data-range="month">Ce mois</button>
+        </div>
+        <div class="chart-container">
+            <canvas id="tempChart"></canvas>
+        </div>
+    </div>
+</section>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+let tempRawData = [];
+let tempChart = null;
+
+async function loadTempData() {
+    try {
+        const resp = await fetch("{% url 'json' %}");
+        const payload = await resp.json();
+
+        tempRawData = payload.measurements || [];
+        console.log("API data (temp):", tempRawData);
+
+        if (!Array.isArray(tempRawData) || tempRawData.length === 0) {
+            return;
+        }
+
+        // Affichage par défaut : toutes les mesures
+        buildTempChart(tempRawData);
+    } catch (e) {
+        console.error("Erreur chargement graph température :", e);
+    }
+}
+
+function buildTempChart(data) {
+    // ⚠️ Ton modèle Dht11 a : temp, hum, dt
+    const labels = data.map(m => new Date(m.dt).toLocaleString());
+    const temps  = data.map(m => m.temp);
+
+    const ctx = document.getElementById('tempChart').getContext('2d');
+
+    if (tempChart) {
+        tempChart.destroy();
+    }
+
+    tempChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Température (°C)',
+                data: temps,
+                tension: 0.3,
+                fill: false,
+                borderWidth: 2,
+                pointRadius: 3
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                x: {
+                    ticks: {
+                        maxRotation: 45,
+                        minRotation: 45
+                    }
+                },
+                y: {
+                    beginAtZero: false,
+                    title: {
+                        display: true,
+                        text: 'Température (°C)'
+                    }
+                }
+            }
+        }
+    });
+}
+
+function filterTempByRange(range) {
+    const now = new Date();
+    let minDate;
+
+    if (range === 'today') {
+        minDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    } else if (range === 'week') {
+        minDate = new Date();
+        minDate.setDate(now.getDate() - 7);
+    } else if (range === 'month') {
+        minDate = new Date();
+        minDate.setMonth(now.getMonth() - 1);
+    } else {
+        minDate = new Date(0); // tout
+    }
+
+    const filtered = tempRawData.filter(m => new Date(m.dt) >= minDate);
+    buildTempChart(filtered);
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    // boutons de filtre pour la température
+    document.querySelectorAll("[data-range]").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const range = btn.getAttribute("data-range");
+            filterTempByRange(range);
+        });
+    });
+
+    loadTempData();
+});
+</script>
+{% endblock %}
